@@ -83,6 +83,10 @@ static void UiLogger(android::base::LogId log_buffer_id, android::base::LogSever
   }
 }
 
+std::string get_build_type() {
+  return android::base::GetProperty("ro.build.type", "");
+}
+
 // Parses the command line argument from various sources; and reads the stage field from BCB.
 // command line args come from, in decreasing precedence:
 //   - the actual command line
